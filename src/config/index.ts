@@ -13,9 +13,10 @@ interface Config {
     secret: string;
     expiresIn: string;
   };
-  termii: {
-    apiKey: string;
-    senderId: string;
+  twilio: {
+    accountSid: string;
+    authToken: string;
+    phoneNumber: string;
   };
   paystack: {
     secretKey: string;
@@ -33,8 +34,6 @@ interface Config {
 const requiredEnvVars = [
   'MONGODB_URI',
   'JWT_SECRET',
-  'TERMII_API_KEY',
-  'TERMII_SENDER_ID',
   'PAYSTACK_SECRET_KEY',
   'ADMIN_TOKEN',
   'CLOUDINARY_CLOUD_NAME',
@@ -59,9 +58,10 @@ export const config: Config = {
     secret: process.env.JWT_SECRET!,
     expiresIn: '7d',
   },
-  termii: {
-    apiKey: process.env.TERMII_API_KEY!,
-    senderId: process.env.TERMII_SENDER_ID!,
+  twilio: {
+    accountSid: process.env.TWILIO_ACCOUNT_SID || '',
+    authToken: process.env.TWILIO_AUTH_TOKEN || '',
+    phoneNumber: process.env.TWILIO_PHONE_NUMBER || '',
   },
   paystack: {
     secretKey: process.env.PAYSTACK_SECRET_KEY!,

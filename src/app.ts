@@ -49,29 +49,29 @@ app.get('/health', (req: Request, res: Response) => {
 });
 
 // Import routes
+import authRoutes from './routes/auth';
 import uploadRoutes from './routes/upload';
 import searchRoutes from './routes/search';
 import earningsRoutes from './routes/earnings';
 import ratingsRoutes from './routes/ratings';
 import vendorsRoutes from './routes/vendors';
 import profileRoutes from './routes/profile';
+import productsRoutes from './routes/products';
+import ordersRoutes from './routes/orders';
+import paymentsRoutes from './routes/payments';
 import { authMiddleware } from './middleware/auth';
 
 // 7. Mount all routers
+app.use('/api/auth', authRoutes);
 app.use('/api/upload', authMiddleware, uploadRoutes);
 app.use('/api/search', searchRoutes);
 app.use('/api/earnings', authMiddleware, earningsRoutes);
 app.use('/api/ratings', authMiddleware, ratingsRoutes);
-app.use('/api/vendors', authMiddleware, vendorsRoutes);
+app.use('/api/vendors', vendorsRoutes);
 app.use('/api/profile', authMiddleware, profileRoutes);
-
-// Additional routes will be mounted here:
-// app.use('/api/auth', authRoutes);
-// app.use('/api/products', productRoutes);
-// app.use('/api/orders', orderRoutes);
-// app.use('/api/payments', paymentRoutes);
-// app.use('/api/kyc', kycRoutes);
-// app.use('/api/riders', riderRoutes);
+app.use('/api/products', productsRoutes);
+app.use('/api/orders', ordersRoutes);
+app.use('/api/payments', paymentsRoutes);
 
 // 8. 404 handler
 app.use((req: Request, res: Response) => {

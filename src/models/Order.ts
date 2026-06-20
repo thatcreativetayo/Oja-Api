@@ -25,6 +25,14 @@ export interface IOrder extends Document {
   verificationToken?: string;
   isQrScannedByVendor: boolean;
   paymentStatus: PaymentStatus;
+  paystackReference?: string;
+  bankAccount?: {
+    bank: string;
+    accountNumber: string;
+    accountName: string;
+  };
+  paidAt?: Date;
+  amountPaidKobo?: number;
   cancellationReason?: string;
   cancelledBy?: string;
 }
@@ -101,6 +109,20 @@ const orderSchema = new Schema<IOrder>(
       type: String,
       enum: ['UNPAID', 'PENDING_CONFIRMATION', 'PAID'],
       default: 'UNPAID',
+    },
+    paystackReference: {
+      type: String,
+    },
+    bankAccount: {
+      bank: String,
+      accountNumber: String,
+      accountName: String,
+    },
+    paidAt: {
+      type: Date,
+    },
+    amountPaidKobo: {
+      type: Number,
     },
     cancellationReason: {
       type: String,
